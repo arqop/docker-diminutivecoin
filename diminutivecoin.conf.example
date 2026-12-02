@@ -1,0 +1,11 @@
+# Copy this file to diminutivecoin-data/diminutivecoin.conf and set unique credentials.
+server=1
+rpcuser=replace-with-a-unique-user
+rpcpassword=replace-with-a-long-random-password
+rpcport=49588
+rpcbind=127.0.0.1
+rpcallowip=127.0.0.1
+port=49577
+listen=1
+bind=0.0.0.0
+upnp=0
