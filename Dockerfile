@@ -57,7 +57,7 @@ ARG UPSTREAM_VERSION=13.2.1
 LABEL org.opencontainers.image.title="DiminutiveCoin Core" \
       org.opencontainers.image.description="DiminutiveCoin Core built from the pinned upstream source revision" \
       org.opencontainers.image.source="https://github.com/arqop/docker-diminutivecoin" \
-      org.opencontainers.image.documentation="https://github.com/MadCatMining/DiminutiveCoin" \
+      org.opencontainers.image.documentation="https://github.com/arqop/docker-diminutivecoin" \
       org.opencontainers.image.revision="${UPSTREAM_COMMIT}" \
       org.opencontainers.image.version="${UPSTREAM_VERSION}"
 RUN apt-get update && apt-get install -y --no-install-recommends \
