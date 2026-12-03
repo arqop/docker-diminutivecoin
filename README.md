@@ -1,5 +1,7 @@
 # ARQOP DiminutiveCoin image
 
+[![Image build](https://github.com/arqop/docker-diminutivecoin/actions/workflows/publish.yml/badge.svg)](https://github.com/arqop/docker-diminutivecoin/actions/workflows/publish.yml)
+
 Builds DiminutiveCoin Core v13.2.1 from the pinned upstream source commit with checksummed source, Berkeley DB, and OpenSSL inputs. The image is for `linux/amd64` and runs the daemon directly as UID/GID `10001:10001` with home `/home/diminutivecoin`.
 
 - Upstream source: <https://github.com/MadCatMining/DiminutiveCoin>

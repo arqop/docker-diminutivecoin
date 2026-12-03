@@ -1,5 +1,8 @@
 services:
   diminutivecoin:
+    networks:
+      diminutivecoin_rpc_backend:
+        ipv4_address: 10.240.38.2
     image: ghcr.io/arqop/diminutivecoin:v13.2.1
     platform: linux/amd64
     restart: unless-stopped
@@ -10,10 +13,19 @@ services:
     volumes:
       - ./diminutivecoin-data:/home/diminutivecoin/.diminutivecoin
     healthcheck:
-      test: ["CMD", "diminutivecoin-cli", "-datadir=/home/diminutivecoin/.diminutivecoin", "getblockcount"]
+      test: ["CMD", "diminutivecoin-cli", "-datadir=/home/diminutivecoin/.diminutivecoin", "-conf=/home/diminutivecoin/.diminutivecoin/diminutivecoin.conf", "-rpcconnect=10.240.38.2", "getblockcount"]
       interval: 30s
-      timeout: 10s
-      retries: 8
-      start_period: 2m
+      timeout: 60s
+      retries: 10
+      start_period: 30m
     logging:
       driver: local
+
+networks:
+  diminutivecoin_rpc_backend:
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: "10.240.38.0/24"
+        - subnet: "fd42:598a:e892:8::/64"
